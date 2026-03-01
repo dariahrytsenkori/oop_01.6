@@ -1,0 +1,220 @@
+//Rectangle.h
+#pragma once
+#include <string>
+
+using namespace std;
+
+class Rectangle
+{
+public:
+	// вкладений кдас
+	class Pair
+	{
+	private:
+		double first;
+		double second;
+
+	public:
+		Pair();
+		Pair(double f, double s);
+
+		void Init(double f, double s);
+
+		double GetFirst() const;
+		double GetSecond() const;
+
+		void SetFirst(double f);
+		void SetSecond(double s);
+
+		void Read();
+		void Display() const;
+		string toString() const;
+		double Product() const;
+	};
+private:
+	Pair sides;
+	public:
+		Rectangle();
+		Rectangle(double a, double b);
+		
+		void Init(double a, double b);
+
+		Pair GetSides() const;
+		void SetSides(const Pair& p);
+
+		void Read();
+		void Display() const;
+		string toString() const;
+
+		double Perimeter() const;
+		double Area() const;
+};
+//Rectangle.cpp
+#include "Rectangle.h"
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+
+using namespace std;
+
+// реалізація вкладеного класу
+Rectangle::Pair::Pair() : first(1), second(1) {}
+
+Rectangle::Pair::Pair(double f, double s)
+{
+    Init(f, s);
+}
+
+void Rectangle::Pair::Init(double f, double s)
+{
+    SetFirst(f);
+    SetSecond(s);
+}
+
+double Rectangle::Pair::GetFirst() const { return first; }
+double Rectangle::Pair::GetSecond() const { return second; }
+
+void Rectangle::Pair::SetFirst(double f)
+{
+    if (f <= 0)
+        throw invalid_argument("First side must be > 0");
+    first = f;
+}
+
+void Rectangle::Pair::SetSecond(double s)
+{
+    if (s <= 0)
+        throw invalid_argument("Second side must be > 0");
+    second = s;
+}
+
+void Rectangle::Pair::Read()
+{
+    double f, s;
+    cout << "Enter first side: ";
+    cin >> f;
+    cout << "Enter second side: ";
+    cin >> s;
+    Init(f, s);
+}
+
+void Rectangle::Pair::Display() const
+{
+    cout << "Sides: (" << first << ", " << second << ")" << endl;
+}
+
+string Rectangle::Pair::toString() const
+{
+    stringstream ss;
+    ss << "(" << first << ", " << second << ")";
+    return ss.str();
+}
+
+double Rectangle::Pair::Product() const
+{
+    return first * second;
+}
+
+// реалізація класу Rectangle
+Rectangle::Rectangle() : sides(1, 1) {}
+
+Rectangle::Rectangle(double a, double b)
+{
+    Init(a, b);
+}
+
+void Rectangle::Init(double a, double b)
+{
+    sides.Init(a, b);
+}
+
+Rectangle::Pair Rectangle::GetSides() const
+{
+    return sides;
+}
+
+void Rectangle::SetSides(const Pair& p)
+{
+    sides = p;
+}
+
+void Rectangle::Read()
+{
+    cout << "Enter rectangle sides:\n";
+    sides.Read();
+}
+
+void Rectangle::Display() const
+{
+    cout << "Rectangle sides: " << sides.toString() << endl;
+    cout << "Perimeter: " << Perimeter() << endl;
+    cout << "Area: " << Area() << endl;
+}
+
+string Rectangle::toString() const
+{
+    stringstream ss;
+    ss << "Sides: " << sides.toString()
+        << ", Perimeter: " << Perimeter()
+        << ", Area: " << Area();
+    return ss.str();
+}
+
+double Rectangle::Perimeter() const
+{
+    return 2 * (sides.GetFirst() + sides.GetSecond());
+}
+
+double Rectangle::Area() const
+{
+    return sides.Product();
+}
+//main.cpp
+#include <iostream>
+#include "Rectangle.h"
+
+using namespace std;
+
+int main()
+{
+    try
+    {
+        // конструктор без параметрів
+        Rectangle r1;
+        r1.Display();
+        cout << endl;
+
+        // конструктор з параметрами
+        Rectangle r2(5, 4);
+        r2.Display();
+        cout << endl;
+
+        // використання Init
+        Rectangle r3;
+        r3.Init(3, 6);
+        cout << r3.toString() << endl << endl;
+
+        // введення з клавіатури
+        Rectangle r4;
+        r4.Read();
+        r4.Display();
+        cout << endl;
+
+        // масив об'єктів
+        Rectangle arr[2];
+        arr[0].Init(7, 2);
+        arr[1].Init(8, 3);
+
+        cout << "Array of rectangles:\n";
+        for (int i = 0; i < 2; i++)
+        {
+            arr[i].Display();
+            cout << endl;
+        }
+    }
+    catch (exception& e)
+    {
+        cout << "Error: " << e.what() << endl;
+    }
+    return 0;
+}
